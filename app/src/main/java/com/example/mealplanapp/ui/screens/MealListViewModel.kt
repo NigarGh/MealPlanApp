@@ -11,7 +11,11 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.mealplanapp.MealApplication
 import com.example.mealplanapp.data.MealRepository
 import com.example.mealplanapp.model.Recipe
+import com.example.mealplanapp.model.RecipeResponse
+import com.example.mealplanapp.ui.MealsUiState
 import kotlinx.coroutines.launch
+import retrofit2.HttpException
+import java.io.IOException
 
 /*
  * Copyright (C) 2023 The Android Open Source Project
@@ -32,10 +36,6 @@ import kotlinx.coroutines.launch
 /**
  * UI state for the Home screen
  */
-sealed interface MealsUiState {
-    data class Success(val meals: List<Recipe>) : MealsUiState
-
-}
 
 /**
  * ViewModel containing the app data and method to retriev
@@ -43,18 +43,22 @@ sealed interface MealsUiState {
  */
 class MealListViewModel(private val mealRepository: MealRepository) : ViewModel() {
 
-    var mealsUiState: MealsUiState by mutableStateOf(MealsUiState)
-        private set
+    var mealsUiState: MealsUiState by mutableStateOf(MealsUiState.Loading)
 
     init {
-        getMeals()
+       getMeals()
     }
 
     fun getMeals() {
         viewModelScope.launch {
-            mealsUiState = MealsUiState
-            mealsUiState = MealsUiState.Success(mealRepository.getMeals())
-
+            mealsUiState = MealsUiState.Loading
+            mealsUiState = try {
+                MealsUiState.Success(mealRepository.getMeals())
+            } catch (e: IOException) {
+                MealsUiState.Error
+            } catch (e: HttpException) {
+                MealsUiState.Error
+            }
         }
     }
 

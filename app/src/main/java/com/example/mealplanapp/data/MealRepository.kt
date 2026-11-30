@@ -12,6 +12,6 @@ interface MealRepository{
 class DefaultMealRepository(
     private val mealApiService: MealApiService
 ) : MealRepository{
-    override suspend fun getMeals(): List<Recipe> = mealApiService.getMeals("seafood")
+    override suspend fun getMeals(): List<Recipe> {return mealApiService.getMeals().meals ?: emptyList()}
 
 }

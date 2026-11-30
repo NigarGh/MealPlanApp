@@ -8,7 +8,7 @@ class MealApplication: Application(){
     lateinit var container: AppContainer
 
     //might need override here
-    fun OnCreate(){
+    override fun onCreate(){
         super.onCreate()
         container = DefaultAppContainer()
     }

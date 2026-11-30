@@ -4,7 +4,7 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class Recipe(
-    val mealName: String,
-    val mealImage: String,
-    val mealId: Int
+    val strMeal: String,
+    val strMealThumb: String,
+    val idMeal: String
 )

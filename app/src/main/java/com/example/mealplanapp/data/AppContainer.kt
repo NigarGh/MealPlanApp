@@ -15,6 +15,10 @@ interface AppContainer {
 class DefaultAppContainer : AppContainer{
     private val BASE_URL = "https://www.themealdb.com/api/json/v1/1/"
 
+    private val json = Json {
+        ignoreUnknownKeys = true
+        coerceInputValues = true
+    }
     private val retrofit: Retrofit = Retrofit.Builder()
         .addConverterFactory(Json.asConverterFactory("application/json".toMediaType()))
         .baseUrl(BASE_URL)
