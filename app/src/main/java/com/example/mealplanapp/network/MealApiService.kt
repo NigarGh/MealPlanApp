@@ -8,7 +8,7 @@ import android.telecom.Call
 
 
 interface MealApiService {
-    @GET("filter.php?c=Seafood")
+    @GET("filter.php?c=Chicken")
     suspend fun getMeals(): RecipeResponse
 
 }
