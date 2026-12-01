@@ -5,11 +5,16 @@ import com.example.mealplanapp.model.RecipeResponse
 import retrofit2.http.GET
 import retrofit2.http.Path
 import android.telecom.Call
+import retrofit2.http.Query
+import com.example.mealplanapp.model.RecipeDetailResponse
 
 
 interface MealApiService {
     @GET("filter.php?c=Chicken")
     suspend fun getMeals(): RecipeResponse
+
+    @GET("lookup.php")
+    suspend fun getRecipeDetails(@Query("i") mealId: String): RecipeDetailResponse
 
 }
 
