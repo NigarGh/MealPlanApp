@@ -2,6 +2,7 @@ package com.example.mealplanapp.ui.screens
 
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -20,6 +21,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
@@ -28,24 +30,31 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import com.example.mealplanapp.R
 import com.example.mealplanapp.model.Recipe
 import com.example.mealplanapp.ui.MealsUiState
 import com.example.mealplanapp.ui.theme.MealPlanAppTheme
+import androidx.compose.runtime.getValue
 
 
 @Composable
-fun HomeScreen(
-    mealsUiState: MealsUiState,
+fun MealListScreenRoute(
     modifier: Modifier = Modifier,
+    onMealClick: (String) -> Unit,
+    viewModel: MealListViewModel = viewModel(factory = MealListViewModel.Factory),
     contentPadding: PaddingValues = PaddingValues(0.dp)
 ) {
+
+    val mealsUiState by viewModel.mealsUiState.collectAsState()
+
     when (mealsUiState) {
         is MealsUiState.Success ->
             MealListScreen(
                 meals = mealsUiState.recipes,
+                onMealClick = onMealClick,
                 modifier = modifier
                     .padding(20.dp
                     ),
@@ -84,9 +93,12 @@ fun ErrorScreen( modifier: Modifier = Modifier) {
 }
 
 @Composable
-fun RecipeCard(meal: Recipe, modifier: Modifier = Modifier) {
+fun RecipeCard(
+    meal: Recipe,
+    onMealClick: () -> Unit,
+    modifier: Modifier = Modifier) {
     Card(
-        modifier = modifier,
+        modifier = modifier.clickable{onMealClick()},
         shape = RoundedCornerShape(8.dp)
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -116,6 +128,7 @@ fun RecipeCard(meal: Recipe, modifier: Modifier = Modifier) {
 @Composable
 private fun MealListScreen(
     meals: List<Recipe>,
+    onMealClick: (String) -> Unit,
     modifier: Modifier = Modifier,
     contentPadding: PaddingValues = PaddingValues(0.dp)
 ) {
@@ -130,7 +143,7 @@ private fun MealListScreen(
                 meal.strMeal
             }
         ) { meal ->
-            RecipeCard(meal = meal, modifier = Modifier.fillMaxWidth())
+            RecipeCard(meal = meal, onMealClick = {onMealClick(meal.idMeal)}, modifier = Modifier.fillMaxWidth())
         }
     }
 }
@@ -150,6 +163,6 @@ fun MealListScreenPreview() {
 
             )
         }
-        MealListScreen(mockData, Modifier.fillMaxSize())
+        //MealListScreen(mockData, onModifier.fillMaxSize())
     }
 }

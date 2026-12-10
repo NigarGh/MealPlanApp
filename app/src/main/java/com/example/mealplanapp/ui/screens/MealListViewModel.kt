@@ -13,6 +13,10 @@ import com.example.mealplanapp.data.MealRepository
 import com.example.mealplanapp.model.Recipe
 import com.example.mealplanapp.model.RecipeResponse
 import com.example.mealplanapp.ui.MealsUiState
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import retrofit2.HttpException
 import java.io.IOException
@@ -37,13 +41,18 @@ import java.io.IOException
  * UI state for the Home screen
  */
 
+data class MealListUiState(
+    val recipes: List<Recipe>
+)
 /**
  * ViewModel containing the app data and method to retriev
  * e the data
  */
-class MealListViewModel(private val mealRepository: MealRepository) : ViewModel() {
+class MealListViewModel(
+    private val mealRepository: MealRepository
+) : ViewModel() {
 
-    var mealsUiState: MealsUiState by mutableStateOf(MealsUiState.Loading)
+    var mealsUiState: MealsUiState by mutableStateOf(MealListUiState.Loading)
 
     init {
        getMeals()
@@ -61,6 +70,7 @@ class MealListViewModel(private val mealRepository: MealRepository) : ViewModel(
             }
         }
     }
+
 
 
     companion object {

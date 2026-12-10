@@ -1,4 +1,10 @@
 <resources>
     <string name="app_name">MealPlanApp</string>
     <string name="meal_title">%s (%s)</string>
+
+
+    <string name="screen_list">List</string>
+    <string name="screen_detail">Detail</string>
+
+
 </resources>
