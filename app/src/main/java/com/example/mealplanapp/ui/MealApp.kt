@@ -1,7 +1,6 @@
 package com.example.mealplanapp.ui
 
 import androidx.annotation.StringRes
-import androidx.compose.foundation.layout.R
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -17,6 +16,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.example.mealplanapp.R
 import com.example.mealplanapp.ui.screens.MealListViewModel
 import com.example.mealplanapp.ui.screens.MealListScreenRoute
 import com.example.mealplanapp.ui.screens.MealListScreenRoute

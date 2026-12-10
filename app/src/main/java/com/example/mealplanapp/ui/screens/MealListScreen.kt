@@ -48,29 +48,16 @@ fun MealListScreenRoute(
     contentPadding: PaddingValues = PaddingValues(0.dp)
 ) {
 
-    val mealsUiState by viewModel.mealsUiState.collectAsState()
+    val mealsUiState by viewModel.uiState.collectAsState()
 
-    when (mealsUiState) {
-        is MealsUiState.Success ->
-            MealListScreen(
-                meals = mealsUiState.recipes,
-                onMealClick = onMealClick,
-                modifier = modifier
-                    .padding(20.dp
-                    ),
-                contentPadding = contentPadding
-            )
-
-        is MealsUiState.Loading -> {
-            LoadingScreen(modifier = modifier)
-        }
-
-        is MealsUiState.Error -> {
-            ErrorScreen(modifier = modifier)
-        }
-
-    }
-
+    MealListScreen(
+        meals = mealsUiState.recipes,
+        onMealClick = onMealClick,
+        modifier = modifier
+            .padding(20.dp
+            ),
+        contentPadding = contentPadding
+    )
 
 }
 

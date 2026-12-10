@@ -13,8 +13,10 @@ import com.example.mealplanapp.data.MealRepository
 import com.example.mealplanapp.model.Recipe
 import com.example.mealplanapp.model.RecipeResponse
 import com.example.mealplanapp.ui.MealsUiState
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -42,7 +44,7 @@ import java.io.IOException
  */
 
 data class MealListUiState(
-    val recipes: List<Recipe>
+    val recipes: List<Recipe> = emptyList()
 )
 /**
  * ViewModel containing the app data and method to retriev
@@ -52,7 +54,9 @@ class MealListViewModel(
     private val mealRepository: MealRepository
 ) : ViewModel() {
 
-    var mealsUiState: MealsUiState by mutableStateOf(MealListUiState.Loading)
+    private val _uiState = MutableStateFlow(MealListUiState())
+    val uiState: StateFlow<MealListUiState> = _uiState.asStateFlow()
+
 
     init {
        getMeals()
@@ -60,14 +64,7 @@ class MealListViewModel(
 
     fun getMeals() {
         viewModelScope.launch {
-            mealsUiState = MealsUiState.Loading
-            mealsUiState = try {
-                MealsUiState.Success(mealRepository.getMeals())
-            } catch (e: IOException) {
-                MealsUiState.Error
-            } catch (e: HttpException) {
-                MealsUiState.Error
-            }
+             MealListUiState(recipes = mealRepository.getMeals() )
         }
     }
 
