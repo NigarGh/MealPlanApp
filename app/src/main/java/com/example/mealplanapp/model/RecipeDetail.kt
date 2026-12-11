@@ -1,11 +1,12 @@
 package com.example.mealplanapp.model
-
+import kotlinx.serialization.Serializable
 import org.w3c.dom.ProcessingInstruction
 
+@Serializable
 data class RecipeDetail (
     val idMeal: String,
     val strMeal: String?,
-    val strInstruction: String?,
+    val strInstructions: String?,
     val strMealThumb: String?,
     val strIngredient1: String?,
     val strIngredient2: String?,

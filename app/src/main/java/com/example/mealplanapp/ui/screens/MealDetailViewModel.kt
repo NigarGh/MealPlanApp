@@ -1,7 +1,11 @@
 package com.example.mealplanapp.ui.screens
 
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import com.example.mealplanapp.MealApplication
 import com.example.mealplanapp.data.MealRepository
 import com.example.mealplanapp.model.Recipe
 import com.example.mealplanapp.model.RecipeDetail
@@ -22,18 +26,26 @@ class MealDetailViewModel(
     private val _uiState = MutableStateFlow(MealDetailUiState())
     val uiState: StateFlow<MealDetailUiState> = _uiState.asStateFlow()
 
-
     init{
-        getRecipeDetail()
+        viewModelScope.launch {
+
+            _uiState.value = MealDetailUiState(
+                meal = mealRepository.getRecipeDetails(id).firstOrNull()
+            )
+        }
     }
 
-    fun getRecipeDetail(){
-        viewModelScope.launch{
-            val recipe = mealRepository.getRecipeDetails(id)
+
+
+    companion object {
+        fun Factory(id:String): ViewModelProvider.Factory = viewModelFactory {
+            initializer {
+                val application = (this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY]
+                        as MealApplication)
+                val mealRepository = application.container.mealRepository
+                MealDetailViewModel(id = id, mealRepository = mealRepository)
+            }
         }
-                
-
-
     }
 
 }
