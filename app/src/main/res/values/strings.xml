@@ -6,5 +6,8 @@
     <string name="screen_list">List</string>
     <string name="screen_detail">Detail</string>
 
+    <string name="title_ingredient">Ingredients</string>
+    <string name="title_instructions">Instructions</string>
+
 
 </resources>

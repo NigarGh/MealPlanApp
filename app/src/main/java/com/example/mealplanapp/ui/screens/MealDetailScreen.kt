@@ -20,14 +20,17 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
+import com.example.mealplanapp.R
 import com.example.mealplanapp.model.RecipeDetail
 
 @Composable
@@ -43,6 +46,7 @@ fun MealDetailScreenRoute(
 
     MealDetailScreen(
         meal = mealsUiState.meal,
+        ingredients = mealsUiState.ingredients,
         onBackClick = {onNavigateBack()},
         modifier = modifier
             .padding(20.dp
@@ -52,9 +56,11 @@ fun MealDetailScreenRoute(
 
 }
 
+
 @Composable
 fun MealDetailScreen(
     meal: RecipeDetail?,
+    ingredients: String,
     onBackClick: () -> Unit,
     modifier: Modifier,
     contentPadding: PaddingValues
@@ -63,6 +69,18 @@ fun MealDetailScreen(
     Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier
         .padding(vertical = 50.dp, horizontal = 10.dp)
         .verticalScroll(rememberScrollState())) {
+
+        Button(
+            onClick =  {onBackClick()},
+            shape = RoundedCornerShape(8.dp)
+        ) {
+            Text(
+                text = "Back",
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Start
+            )
+        }
 
 
         Text(
@@ -87,34 +105,43 @@ fun MealDetailScreen(
             contentScale = ContentScale.FillWidth,
         )
 
-        Column(){
-            Text(
-                text = meal?.strInstructions ?: "noTitle",
+        Text(
+            text = stringResource(R.string.title_ingredient) ,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(bottom = 10.dp),
+            style = MaterialTheme.typography.titleLarge,
+            fontWeight = FontWeight.Bold,
+            textAlign = TextAlign.Start
+        )
+
+        Text(
+                text = ingredients,
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(bottom = 10.dp),
-                style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.Bold,
+                style = MaterialTheme.typography.bodyLarge,
                 textAlign = TextAlign.Start
-            )
-        }
+        )
 
-
-        Button(
-            onClick =  {onBackClick()},
-            shape = RoundedCornerShape(8.dp),
+        Text(
+            text = stringResource(R.string.title_instructions) ,
             modifier = Modifier
-        ) {
-            Text(
-                text = "Back",
-                modifier = Modifier
-                    .padding(5.dp),
-                style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.Bold,
-                textAlign = TextAlign.Start
-            )
-        }
+                .fillMaxWidth()
+                .padding(bottom = 10.dp),
+            style = MaterialTheme.typography.titleLarge,
+            fontWeight = FontWeight.Bold,
+            textAlign = TextAlign.Start
+        )
 
+        Text(
+            text = meal?.strInstructions ?: "No instructions",
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(bottom = 10.dp),
+            style = MaterialTheme.typography.bodyLarge,
+            textAlign = TextAlign.Start
+        )
 
 
 }
