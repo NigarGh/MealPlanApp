@@ -5,9 +5,9 @@ import org.w3c.dom.ProcessingInstruction
 @Serializable
 data class RecipeDetail (
     val idMeal: String,
-    val strMeal: String?,
+    val strMeal: String,
     val strInstructions: String?,
-    val strMealThumb: String?,
+    val strMealThumb: String,
     val strIngredient1: String?,
     val strIngredient2: String?,
     val strIngredient3: String?,

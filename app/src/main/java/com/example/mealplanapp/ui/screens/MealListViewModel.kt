@@ -64,7 +64,7 @@ class MealListViewModel(
 
     fun getMeals() {
         viewModelScope.launch {
-             MealListUiState(recipes = mealRepository.getMeals() )
+             _uiState.value = MealListUiState(recipes = mealRepository.getMeals() )
         }
     }
 

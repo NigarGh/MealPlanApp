@@ -26,12 +26,19 @@ class MealDetailViewModel(
     private val _uiState = MutableStateFlow(MealDetailUiState())
     val uiState: StateFlow<MealDetailUiState> = _uiState.asStateFlow()
 
+
+
     init{
+        println("MEAL ID: $id")
         viewModelScope.launch {
 
             _uiState.value = MealDetailUiState(
                 meal = mealRepository.getRecipeDetails(id).firstOrNull()
+
             )
+
+
+            println("MEAL VALUE: ${_uiState.value.meal?.idMeal}")
         }
     }
 
