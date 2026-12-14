@@ -1,45 +1,64 @@
 package com.example.mealplanapp.ui.screens
 
+import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.mealplanapp.MealApplication
+import com.example.mealplanapp.R
 import com.example.mealplanapp.data.MealRepository
-import com.example.mealplanapp.model.Recipe
 import com.example.mealplanapp.model.RecipeDetail
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import retrofit2.HttpException
+import java.io.IOException
 
-data class MealDetailUiState(
-    val meal: RecipeDetail? = null,
-    val ingredients: String = ""
-)
+sealed interface MealDetailUiState{
+    data class Success(
+        val meal: RecipeDetail? = null,
+        val ingredients: String = "") :MealDetailUiState
+    data class Error(
+        @StringRes val errorMessage: Int
+    ): MealDetailUiState
+    object Loading: MealDetailUiState}
+
+
 
 class MealDetailViewModel(
     private val id: String,
     private val mealRepository: MealRepository
 ) : ViewModel() {
 
-    private val _uiState = MutableStateFlow(MealDetailUiState())
+    private val _uiState = MutableStateFlow<MealDetailUiState>(MealDetailUiState.Loading)
     val uiState: StateFlow<MealDetailUiState> = _uiState.asStateFlow()
 
-
-
     init{
+        getRecipeDetails(id)
 
+    }
+
+    fun getRecipeDetails(id: String){
         viewModelScope.launch {
 
-            val meal = mealRepository.getRecipeDetails(id).firstOrNull()
-
-            _uiState.value = MealDetailUiState(
-                meal = meal,
-                ingredients = getRecipeMeasurement(meal)
-
-            )
+            try{
+                val meal = mealRepository.getRecipeDetails(id).firstOrNull()
+                if (meal  != null) {
+                    _uiState.value = MealDetailUiState.Success(
+                        meal = meal,
+                        ingredients = getRecipeMeasurement(meal)
+                    )
+                }else{
+                    _uiState.value = MealDetailUiState.Error(R.string.error_noMeal)
+                }
+            } catch(e: IOException){
+                _uiState.value = MealDetailUiState.Error(R.string.error_connection)
+            }catch(e: HttpException){
+                _uiState.value = MealDetailUiState.Error(R.string.error_server)
+            }
 
         }
     }

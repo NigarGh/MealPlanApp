@@ -8,3 +8,36 @@ Core Functionalities:
      o	The List is populated with information loaded from the public API MealDB (Should 1 and 4)
 -	When the Recipe cards are clicked, you are taken to a separate page that includes more detail about that recipe, once on that page you can press a back button to return to the list of recipes (Should 3)
      o	The detail Page has the recipe title, image, ingredients, measurements and instructions (Should 3)
+- The Program handles error by showing the user an error screen and when necessary prompting them to go back
+     to a previous page. (Should 5)
+
+UI/UX Design & The View Layer
+Orientation Wireframes
+
+**Compose Ui Structure**
+_MealDetailScreen File_
+MealDetailScreen
+Displays recipe information like its image, title, instructions and ingredients. Also has a back button to take you back to the list screen
+
+ErrorDetailScreen
+Displays an error message and a button that goes back to the list screen
+
+MealDetailScreenRoute
+Receives data from navigation host and instantiates the uiState from the viewmodel
+it calls the MealDetailScreen composable as well as the error or loading screens when needed
+
+_MealListScreenFile_
+MealListScreenRoute
+Receives data from navigation host and instantiates the uiState from the viewmodel
+it calls the MealListScreen composable as well as the error or loading screen composables when needed
+
+RecipeCard
+Creates a card that displays the recipe image and title and when clicked take you to the detail screen of the clicked meal
+
+ErrorScreen
+Displays an error message and a button that retries the page
+
+Loading Screen
+Displays a loading message and 
+MealListScreen
+Displays list of recipe cards which have and image, title and are clickable

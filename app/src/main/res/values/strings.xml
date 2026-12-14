@@ -9,5 +9,10 @@
     <string name="title_ingredient">Ingredients</string>
     <string name="title_instructions">Instructions</string>
 
+    <string name="error_noMeal">Could not Find the Meal, Go back?</string>
+    <string name="error_connection">Connection Failed</string>
+    <string name="error_server">Could not connect to server</string>
+
+
 
 </resources>

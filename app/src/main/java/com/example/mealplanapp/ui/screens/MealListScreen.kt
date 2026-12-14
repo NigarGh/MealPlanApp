@@ -74,9 +74,19 @@ fun LoadingScreen(modifier: Modifier = Modifier) {
  * The home screen displaying error message with re-attempt button.
  */
 @Composable
-fun ErrorScreen( modifier: Modifier = Modifier) {
-
-        Text("Error")
+fun ErrorScreen( onBackClick: () -> Unit,message:String, modifier: Modifier = Modifier) {
+    Button(
+        onClick =  {onBackClick()},
+        shape = RoundedCornerShape(8.dp)
+    ) {
+        Text(
+            text = "Back",
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.Bold,
+            textAlign = TextAlign.Start
+        )
+    }
+    Text(text=(message))
 }
 
 @Composable
@@ -135,21 +145,3 @@ private fun MealListScreen(
     }
 }
 
-
-
-
-@Preview(showBackground = true)
-@Composable
-fun MealListScreenPreview() {
-    MealPlanAppTheme {
-        val mockData = List(10) {
-            Recipe(
-                "Lorem Ipsum - $it",
-                "$it",
-                "0000000"
-
-            )
-        }
-        //MealListScreen(mockData, onModifier.fillMaxSize())
-    }
-}

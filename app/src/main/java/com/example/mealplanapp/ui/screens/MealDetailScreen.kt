@@ -1,18 +1,13 @@
 package com.example.mealplanapp.ui.screens
 
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -20,7 +15,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -44,15 +38,26 @@ fun MealDetailScreenRoute(
 
     val mealsUiState by viewModel.uiState.collectAsState()
 
-    MealDetailScreen(
-        meal = mealsUiState.meal,
-        ingredients = mealsUiState.ingredients,
-        onBackClick = {onNavigateBack()},
-        modifier = modifier
-            .padding(20.dp
-            ),
-        contentPadding = contentPadding
-    )
+    when(val state =mealsUiState){
+        is MealDetailUiState.Loading -> {
+            LoadingScreen()
+        }
+        is MealDetailUiState.Success -> {
+            MealDetailScreen(
+                meal = state.meal,
+                ingredients = state.ingredients,
+                onBackClick = {onNavigateBack()},
+                modifier = modifier
+                    .padding(20.dp
+                    ),
+                contentPadding = contentPadding
+            )
+        }
+        is MealDetailUiState.Error -> {
+            ErrorDetailScreen(onBackClick = {onNavigateBack()},message= stringResource(state.errorMessage))
+        }
+    }
+
 
 }
 
@@ -66,7 +71,7 @@ fun MealDetailScreen(
     contentPadding: PaddingValues
 ){
 
-    Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier
+    Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = modifier
         .padding(vertical = 50.dp, horizontal = 10.dp)
         .verticalScroll(rememberScrollState())) {
 
@@ -147,4 +152,20 @@ fun MealDetailScreen(
 }
 
 
+}
+
+@Composable
+fun ErrorDetailScreen( onBackClick: () -> Unit,message:String, modifier: Modifier = Modifier) {
+    Button(
+        onClick =  {onBackClick()},
+        shape = RoundedCornerShape(8.dp)
+    ) {
+        Text(
+            text = "Back",
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.Bold,
+            textAlign = TextAlign.Start
+        )
+    }
+    Text(text=(message))
 }
