@@ -17,6 +17,10 @@ import kotlinx.coroutines.launch
 import retrofit2.HttpException
 import java.io.IOException
 
+
+/**
+ * Meal detail uiState that stores the current meal and the list of ingredients and measurements as a string
+ */
 sealed interface MealDetailUiState{
     data class Success(
         val meal: RecipeDetail? = null,
@@ -27,7 +31,9 @@ sealed interface MealDetailUiState{
     object Loading: MealDetailUiState}
 
 
-
+/**
+ * View Model that calls the getRecipeDetails from the repository and sets up the ui state as a stateflow Parameters(id of clicked meal)
+ */
 class MealDetailViewModel(
     private val id: String,
     private val mealRepository: MealRepository
@@ -40,6 +46,11 @@ class MealDetailViewModel(
         getRecipeDetails(id)
 
     }
+
+    
+/**
+ * Function that collects the meal data from repository based on the id passed in
+ */
 
     fun getRecipeDetails(id: String){
         viewModelScope.launch {
@@ -64,6 +75,10 @@ class MealDetailViewModel(
 
         }
     }
+
+    /**
+ * Takes the list of measurements and ingredients as a string to more easily display it
+ */
 
     fun getRecipeMeasurement(meal: RecipeDetail?): String{
 
