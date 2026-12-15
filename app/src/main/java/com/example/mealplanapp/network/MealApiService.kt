@@ -10,7 +10,7 @@ import com.example.mealplanapp.model.RecipeDetailResponse
 
 
 interface MealApiService {
-    @GET("filter.php?c=Seafood")
+    @GET("filter.php?c=Vegetarian")
     suspend fun getMeals(): RecipeResponse
 
     @GET("lookup.php")
