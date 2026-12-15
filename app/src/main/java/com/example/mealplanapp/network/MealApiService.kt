@@ -8,7 +8,9 @@ import android.telecom.Call
 import retrofit2.http.Query
 import com.example.mealplanapp.model.RecipeDetailResponse
 
-
+/**
+ * Calls on api to get meals and recipe details via an id
+ */
 interface MealApiService {
     @GET("filter.php?c=Vegetarian")
     suspend fun getMeals(): RecipeResponse
