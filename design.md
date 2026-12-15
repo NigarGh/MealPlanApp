@@ -1,70 +1,48 @@
 App Overview
 Developer: Nigar Ghaffarzadeh 2404028
-App Title: Recipe Plan
-Core Functionalities:
--	A main screen that has a list of recipe cards the user can scroll through (Must 1, Should 1)
-     o	The recipe cards can be clicked to get its instructions and measurements (Must 1 and 2)
-     o	The Recipe card display the recipe title and photo (Must 1)
-     o	The List is populated with information loaded from the public API MealDB (Should 1 and 4)
--	When the Recipe cards are clicked, you are taken to a separate page that includes more detail about that recipe, once on that page you can press a back button to return to the list of recipes (Should 3)
-     o	The detail Page has the recipe title, image, ingredients, measurements and instructions (Should 3)
-- The Program handles error by showing the user an error screen and when necessary prompting them to go back
-     to a previous page. (Should 5)
+App Title: VeggieRecipie
+Core Functionalities
 
-Could Requirements - not implemented
-- When user presses on add button it prompts them to choose which day they want to add it to their meal plan
-- User can navigate to meal plan screen to view a list of planned recipes offline (Could 1) though viewing details would require connection
-- User will receive notification daily to remind them of the meal they have planned. (Could 2)
+Main screen displaying a scrollable list of recipe cards (Must 1, Should 1)
+Recipe cards display a recipe title and image (Must 1)
+Recipes are loaded from the MealDB API (Should 1, Should 4)
+Clicking a recipe navigates to a detail screen (Must 1, Must 2)
+Detail screen displays recipe title, image, ingredients, measurements and instructions (Should 3)
+Back button returns the user to the recipe list (Should 3)
+Error screens inform users of failures and provide navigation or retry options (Should 5)
 
+Could Requirements (Not Implemented)
+Users select a day when adding a recipe to a meal plan.
+Offline meal plan screen displaying saved recipes (Could 1).
+Daily meal plan reminder notification (Could 2).
 
 UI/UX Design & The View Layer
-Orientation Wireframes
-//TODO
-**Compose Ui Structure**
-_MealDetailScreen File_
-MealDetailScreen
-Displays recipe information like its image, title, instructions and ingredients. Also has a back button to take you back to the list screen
+**Orientation Wireframes**
+Within submission Dropbox
 
-ErrorDetailScreen
-Displays an error message and a button that goes back to the list screen
-
-MealDetailScreenRoute
-Receives data from navigation host and instantiates the uiState from the viewmodel
-it calls the MealDetailScreen composable as well as the error or loading screens when needed
-
-_MealListScreenFile_
-MealListScreenRoute
-Receives data from navigation host and instantiates the uiState from the viewmodel
-it calls the MealListScreen composable as well as the error or loading screen composables when needed
-
-RecipeCard
-Creates a card that displays the recipe image and title and when clicked take you to the detail screen of the clicked meal
-
-ErrorScreen
-Displays an error message and a button that retries the page
-
-Loading Screen
-Displays a loading message and a loading circle
-
-MealListScreen
-Displays list of recipe cards which have and image, title and are clickable
-
-_MealAppFile_
-Meal App
-Hosts the navigation - set route to id of clicked meal to detail screen and create route back to list screen for the detail screen
+**Compose UI Structure**
+**MealDetailScreen File**
+MealDetailScreen: Displays recipe image, title, ingredients and instructions.
+ErrorDetailScreen: Displays an error message and return button.
+MealDetailScreenRoute: Retrieves ViewModel state and displays loading, error or detail content.
+**MealListScreen File**
+MealListScreenRoute: Retrieves ViewModel state and displays loading, error or list content.
+RecipeCard: Displays recipe image and title; navigates to detail screen when clicked.
+ErrorScreen: Displays an error with a retry button.
+LoadingScreen: Displays a loading message.
+MealListScreen: Displays a list of recipe cards.
+**MealApp File**
+MealApp: Hosts navigation between list and detail screens.
 
 **State Hoisting**
-Stateless Composables
-MealDetailScreen, ErrorDetailScreen, RecipeCard, ErrorScreen, LoadingScreen, MealListScreen
-
-State Hoisted from MealDetailViewModel and MealListViewModel (which they get from the repository) to their respective Screen routes where its then passed down to the relevant screens
-MealApp keeps state of navigation
+Stateless composables include MealDetailScreen, ErrorDetailScreen, RecipeCard, ErrorScreen, LoadingScreen and MealListScreen.
+State is managed by MealDetailViewModel and MealListViewModel, passed to the screen routes and then to child composables. 
+MealApp manages navigation state.
 
 **Responsive Design**
-I used Android's built-in typography and components to make sure everything is easy to read and navigate. All buttons respond to the user when pressed 
-and layout is clean. 
-My layout adapts dynamically when screen orientation is fixed as I don't have set sizes on my components, they adjust to fill the screen.
-I also made sure to store my text in the string res to allow it to be easily translated and changed
+Android Material components and typography ensure readability and consistent navigation. 
+Components use flexible sizing rather than fixed dimensions, allowing layouts to adapt to different screen sizes and orientations. 
+Text is stored in string resources to support translation and easy editing
 
 MVVM Architecture and State Management
 **The View Model**
@@ -102,4 +80,3 @@ Error can occur when api calls are made without internet, viewModel catch these 
 with a retry button.
 Error can occur when user presses on a meal that has no meal detail, view model catches when meal
 is empty and allows user to go back to the list.
-
