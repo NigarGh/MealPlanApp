@@ -27,6 +27,9 @@ import coil.request.ImageRequest
 import com.example.mealplanapp.R
 import com.example.mealplanapp.model.RecipeDetail
 
+/**
+ * Composable that displays the mealdetail screens and collects the uistate from the view model
+ */
 @Composable
 fun MealDetailScreenRoute(
     modifier: Modifier = Modifier,
@@ -62,7 +65,9 @@ fun MealDetailScreenRoute(
 
 }
 
-
+/**
+ * Stateless Composable that display the recipe title, image, instructions and ingredients as well as a back button 
+ */
 @Composable
 fun MealDetailScreen(
     meal: RecipeDetail?,
