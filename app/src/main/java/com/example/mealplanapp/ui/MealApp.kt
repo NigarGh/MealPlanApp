@@ -20,6 +20,9 @@ enum class MealScreen(@StringRes val title:Int) {
     MealDetail(title = R.string.screen_detail)
 }
 
+/**
+ * Composable that has the navhost, sends the id as a route to the detail screen to be handled by view model
+ */
 @Composable
 fun MealApp(
     navController: NavHostController = rememberNavController(),
