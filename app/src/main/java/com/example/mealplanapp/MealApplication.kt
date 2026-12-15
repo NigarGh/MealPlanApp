@@ -7,7 +7,7 @@ import com.example.mealplanapp.data.DefaultAppContainer
 class MealApplication: Application(){
     lateinit var container: AppContainer
 
-    //might need override here
+    
     override fun onCreate(){
         super.onCreate()
         container = DefaultAppContainer()
