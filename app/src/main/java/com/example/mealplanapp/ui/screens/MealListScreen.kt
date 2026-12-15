@@ -1,20 +1,18 @@
 package com.example.mealplanapp.ui.screens
 
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -23,21 +21,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.dimensionResource
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
-import com.example.mealplanapp.R
 import com.example.mealplanapp.model.Recipe
-import com.example.mealplanapp.ui.MealsUiState
-import com.example.mealplanapp.ui.theme.MealPlanAppTheme
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
 
 
 @Composable
@@ -50,14 +43,26 @@ fun MealListScreenRoute(
 
     val mealsUiState by viewModel.uiState.collectAsState()
 
-    MealListScreen(
-        meals = mealsUiState.recipes,
-        onMealClick = onMealClick,
-        modifier = modifier
-            .padding(20.dp
-            ),
-        contentPadding = contentPadding
-    )
+    when(val state =mealsUiState){
+        is MealListUiState.Loading -> {
+            LoadingScreen()
+        }
+        is MealListUiState.Success -> {
+            MealListScreen(
+                meals = state.recipes,
+                onMealClick = onMealClick,
+                modifier = modifier
+                    .padding(20.dp
+                    ),
+                contentPadding = contentPadding
+            )
+        }
+        is MealListUiState.Error -> {
+            ErrorScreen(onRetryClick = {viewModel.getMeals()},message= stringResource(state.errorMessage))
+        }
+    }
+
+
 
 }
 
@@ -67,26 +72,27 @@ fun MealListScreenRoute(
 @Composable
 fun LoadingScreen(modifier: Modifier = Modifier) {
     Text("loading")
-
+    CircularProgressIndicator()
 }
 
 /**
- * The home screen displaying error message with re-attempt button.
+ * The home screen displaying error message with retry button.
  */
 @Composable
-fun ErrorScreen( onBackClick: () -> Unit,message:String, modifier: Modifier = Modifier) {
+fun ErrorScreen( onRetryClick: () -> Unit,message:String, modifier: Modifier = Modifier) {
+    Text(text=(message))
     Button(
-        onClick =  {onBackClick()},
+        onClick =  {onRetryClick()},
         shape = RoundedCornerShape(8.dp)
     ) {
         Text(
-            text = "Back",
+            text = "Retry",
             style = MaterialTheme.typography.labelLarge,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Start
         )
     }
-    Text(text=(message))
+
 }
 
 @Composable
@@ -145,3 +151,9 @@ private fun MealListScreen(
     }
 }
 
+@Preview
+@Composable
+fun LoadingScreenPreview(modifier: Modifier = Modifier) {
+    Text("loading")
+    CircularProgressIndicator()
+}

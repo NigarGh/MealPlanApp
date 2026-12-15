@@ -58,6 +58,8 @@ class MealDetailViewModel(
                 _uiState.value = MealDetailUiState.Error(R.string.error_connection)
             }catch(e: HttpException){
                 _uiState.value = MealDetailUiState.Error(R.string.error_server)
+            }catch(e: Exception) {
+                _uiState.value = MealDetailUiState.Error(R.string.error)
             }
 
         }

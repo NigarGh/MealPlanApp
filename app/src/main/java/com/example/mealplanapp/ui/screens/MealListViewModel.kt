@@ -1,24 +1,19 @@
 package com.example.mealplanapp.ui.screens
 
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
+import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.mealplanapp.MealApplication
+import com.example.mealplanapp.R
 import com.example.mealplanapp.data.MealRepository
 import com.example.mealplanapp.model.Recipe
-import com.example.mealplanapp.model.RecipeResponse
-import com.example.mealplanapp.ui.MealsUiState
+import com.example.mealplanapp.model.RecipeDetail
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import retrofit2.HttpException
 import java.io.IOException
@@ -42,10 +37,17 @@ import java.io.IOException
 /**
  * UI state for the Home screen
  */
+sealed interface  MealListUiState{
+    data class Success(
+        val recipes: List<Recipe>) : MealListUiState
 
-data class MealListUiState(
-    val recipes: List<Recipe> = emptyList()
-)
+    data class Error(
+        @StringRes val errorMessage: Int
+    ): MealListUiState
+
+    object Loading: MealListUiState}
+
+
 /**
  * ViewModel containing the app data and method to retriev
  * e the data
@@ -54,7 +56,7 @@ class MealListViewModel(
     private val mealRepository: MealRepository
 ) : ViewModel() {
 
-    private val _uiState = MutableStateFlow(MealListUiState())
+    private val _uiState = MutableStateFlow<MealListUiState>(MealListUiState.Loading)
     val uiState: StateFlow<MealListUiState> = _uiState.asStateFlow()
 
 
@@ -64,7 +66,18 @@ class MealListViewModel(
 
     fun getMeals() {
         viewModelScope.launch {
-             _uiState.value = MealListUiState(recipes = mealRepository.getMeals() )
+            _uiState.value = MealListUiState.Loading
+            try{
+                _uiState.value = MealListUiState.Success(recipes = mealRepository.getMeals() )
+            }catch(e: IOException){
+                _uiState.value = MealListUiState.Error(R.string.error_connection)
+            }catch(e: HttpException){
+                _uiState.value = MealListUiState.Error(R.string.error_server)
+            }catch (e: Exception) {
+                _uiState.value =
+                    MealListUiState.Error(R.string.error)
+            }
+
         }
     }
 

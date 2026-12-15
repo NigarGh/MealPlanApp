@@ -38,6 +38,18 @@ ErrorScreen
 Displays an error message and a button that retries the page
 
 Loading Screen
-Displays a loading message and 
+Displays a loading message and a loading circle
+
 MealListScreen
 Displays list of recipe cards which have and image, title and are clickable
+
+_MealAppFile_
+Meal App
+Hosts the navigation - set route to id of clicked meal to detail screen and create route back to list screen for the detail screen
+
+**State Hoisting**
+Stateless Composables
+MealDetailScreen, ErrorDetailScreen, RecipeCard, ErrorScreen, LoadingScreen, MealListScreen
+
+State Hoisted from MealDetailViewModel and MealListViewModel (which they get from the repository) to their respective Screen routes where its then passed down to the relevant screens
+MealApp keeps state of navigation

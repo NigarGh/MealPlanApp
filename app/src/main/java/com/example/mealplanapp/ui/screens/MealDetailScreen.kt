@@ -56,6 +56,7 @@ fun MealDetailScreenRoute(
         is MealDetailUiState.Error -> {
             ErrorDetailScreen(onBackClick = {onNavigateBack()},message= stringResource(state.errorMessage))
         }
+
     }
 
 
