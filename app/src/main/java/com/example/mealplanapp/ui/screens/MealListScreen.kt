@@ -32,7 +32,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 
-
+/**
+ * Meal list screen route which receives the uistate from the view model and displays the meallist screen
+ */
 @Composable
 fun MealListScreenRoute(
     modifier: Modifier = Modifier,
@@ -67,16 +69,16 @@ fun MealListScreenRoute(
 }
 
 /**
- * The home screen displaying the loading message.
+ * Stateless composable that display a loading message
  */
 @Composable
 fun LoadingScreen(modifier: Modifier = Modifier) {
-    Text("loading")
-    CircularProgressIndicator()
+    Text("Loading...")
+    
 }
 
 /**
- * The home screen displaying error message with retry button.
+ * Stateless composable that display a error message and a retry button
  */
 @Composable
 fun ErrorScreen( onRetryClick: () -> Unit,message:String, modifier: Modifier = Modifier) {
@@ -94,7 +96,10 @@ fun ErrorScreen( onRetryClick: () -> Unit,message:String, modifier: Modifier = M
     }
 
 }
-
+/**
+ * Stateless composable that displays a recipe card that displays the image and title of the recipe 
+ * Clickable: sends the id of the meal to the navigation host to send to detail screen
+ */
 @Composable
 fun RecipeCard(
     meal: Recipe,
@@ -128,6 +133,9 @@ fun RecipeCard(
     }
 }
 
+/**
+ * Stateless Composable that display a lazy column of recipe cards and calls the recipe card
+ */
 @Composable
 private fun MealListScreen(
     meals: List<Recipe>,
@@ -155,5 +163,5 @@ private fun MealListScreen(
 @Composable
 fun LoadingScreenPreview(modifier: Modifier = Modifier) {
     Text("loading")
-    CircularProgressIndicator()
+    
 }
